@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart Student Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>📚 SSMS Admin</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" data-target="dashboard-section" class="active">📊 Dashboard</a></li>
+                <li><a href="#" data-target="students-section">🎓 Students</a></li>
+                <li><a href="#" data-target="courses-section">📝 Courses</a></li>
+                <li><a href="#" data-target="attendance-section">✅ Attendance</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="btn btn-danger btn-block">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="user-info">
+                    <span id="userNameDisplay" style="font-weight: 600;">Admin</span>
+                </div>
+                <button id="themeToggle" class="theme-toggle">🌙</button>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="section-panel active">
+                    <div class="page-header">
+                        <h1>Dashboard Summary</h1>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🎓</div>
+                            <div class="stat-info">
+                                <h3>Total Students</h3>
+                                <p id="totalStudentsStat">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📝</div>
+                            <div class="stat-info">
+                                <h3>Total Courses</h3>
+                                <p id="totalCoursesStat">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👤</div>
+                            <div class="stat-info">
+                                <h3>Total Users</h3>
+                                <p id="totalUsersStat">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid" style="margin-top: 2rem;">
+                        <div class="stat-card" style="grid-column: 1 / -1; flex-direction: column; align-items: flex-start;">
+                            <h3 style="margin-bottom: 15px;">Attendance Overview</h3>
+                            <canvas id="attendanceChart" height="100"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Students Section -->
+                <section id="students-section" class="section-panel">
+                    <div class="panel-header">
+                        <h1>Students Management</h1>
+                        <div style="display: flex; gap: 15px; align-items: center;">
+                            <input type="text" id="searchStudent" class="form-control" placeholder="Search by name or roll..." style="width: 250px;">
+                            <button class="btn btn-primary" onclick="openStudentModal()">+ Add Student</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="studentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Roll Number</th>
+                                    <th>Name</th>
+                                    <th>Course</th>
+                                    <th>Email</th>
+                                    <th>Contact</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Loaded dynamically via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Courses Section -->
+                <section id="courses-section" class="section-panel">
+                    <div class="panel-header">
+                        <h1>Courses Management</h1>
+                        <button class="btn btn-primary" onclick="openCourseModal()">+ Add Course</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="coursesTable">
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Attendance Section -->
+                <section id="attendance-section" class="section-panel">
+                    <div class="panel-header">
+                        <h1>Attendance Dashboard</h1>
+                        <button class="btn btn-primary" onclick="openAttendanceModal()">Mark Attendance</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="attendanceTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Student ID</th>
+                                    <th>Course ID</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add/Edit Student Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="studentModalTitle">Add Student</h2>
+                <button class="close-modal" onclick="closeModals()">&times;</button>
+            </div>
+            <form id="studentForm">
+                <input type="hidden" id="studentId">
+                <div class="form-group">
+                    <label>Roll Number</label>
+                    <input type="text" id="s_roll" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="s_name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Course ID</label>
+                    <input type="text" id="s_course" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="s_email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact</label>
+                    <input type="text" id="s_contact" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Student</button>
+            </form>
+        </div>
+    </div>
+
+     <!-- Add Course Modal -->
+     <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Course</h2>
+                <button class="close-modal" onclick="closeModals()">&times;</button>
+            </div>
+            <form id="courseForm">
+                <div class="form-group">
+                    <label>Course Code</label>
+                    <input type="text" id="c_code" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Course Name</label>
+                    <input type="text" id="c_name" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Course</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mark Attendance Modal -->
+    <div id="attendanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Mark Attendance</h2>
+                <button class="close-modal" onclick="closeModals()">&times;</button>
+            </div>
+            <form id="attendanceForm">
+                <div class="form-group">
+                    <label>Student ID</label>
+                    <input type="text" id="a_student" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Course ID</label>
+                    <input type="text" id="a_course" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="a_date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="a_status" class="form-control" required>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

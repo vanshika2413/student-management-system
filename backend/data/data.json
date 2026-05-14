@@ -1,0 +1,88 @@
+{
+  "users": [
+    {
+      "id": "admin1",
+      "username": "admin",
+      "password": "password",
+      "role": "admin",
+      "name": "System Administrator"
+    },
+    {
+      "id": "stu1",
+      "username": "101",
+      "password": "password",
+      "role": "student",
+      "name": "Vanshika "
+    },
+    {
+      "id": "stu1776342565611",
+      "username": "102",
+      "password": "password",
+      "role": "student",
+      "name": "Arshita"
+    }
+  ],
+  "students": [
+    {
+      "id": "stu1",
+      "name": "Vanshika ",
+      "rollNumber": "101",
+      "courseId": "c1",
+      "email": "vanshika@example.com",
+      "contact": "9876543210"
+    },
+    {
+      "id": "stu1776342565611",
+      "rollNumber": "102",
+      "name": "Arshita",
+      "courseId": "c1",
+      "email": "arshita@example.com",
+      "contact": "9865432134"
+    }
+  ],
+  "courses": [
+    {
+      "id": "c1",
+      "name": "Data Structures & Algorithms",
+      "code": "CS201"
+    },
+    {
+      "id": "c2",
+      "name": "Web Technology",
+      "code": "CS202"
+    },
+    {
+      "id": "c3",
+      "name": "Database Management",
+      "code": "CS203"
+    },
+    {
+      "id": "c1776342617740",
+      "code": "CS204",
+      "name": "Javascript "
+    }
+  ],
+  "attendance": [
+    {
+      "id": "att1",
+      "studentId": "stu1",
+      "date": "2026-04-16",
+      "status": "Present",
+      "courseId": "c1"
+    },
+    {
+      "id": "att1776342707562",
+      "studentId": "101",
+      "courseId": "c1",
+      "date": "2026-04-16",
+      "status": "Present"
+    },
+    {
+      "id": "att1776369901762",
+      "studentId": "101",
+      "courseId": "c1",
+      "date": "2026-04-17",
+      "status": "Absent"
+    }
+  ]
+}

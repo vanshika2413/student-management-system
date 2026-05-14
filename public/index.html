@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Student Management System</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Please login to your account</p>
+            
+            <div id="loginAlert" class="alert alert-danger"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username / Roll Number</label>
+                    <input type="text" id="username" class="form-control" required placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                <div style="margin-top: 15px;">
+                    <a href="#" id="showSignup" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">Don't have an account? Sign Up</a>
+                </div>
+            </form>
+
+            <form id="signupForm" style="display: none;">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" class="form-control" required placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                    <label for="regUsername">Username / Roll Number</label>
+                    <input type="text" id="regUsername" class="form-control" required placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" class="form-control" required placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label for="regRole">Role</label>
+                    <select id="regRole" class="form-control">
+                        <option value="student">Student</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+                <div style="margin-top: 15px;">
+                    <a href="#" id="showLogin" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">Already have an account? Login</a>
+                </div>
+            </form>
+
+            <div style="margin-top: 20px; font-size: 0.85rem; color: var(--text-muted);">
+                <p>Admin: admin / password</p>
+                <p>Student: student1 / password</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Smart Student Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Slightly different accent for student dashboard */
+        :root {
+            --primary-color: #7209b7;
+            --secondary-color: #560bad;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎓 SSMS Student</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" data-target="profile-section" class="active">👤 My Profile</a></li>
+                <li><a href="#" data-target="courses-section">📝 My Courses</a></li>
+                <li><a href="#" data-target="attendance-section">✅ My Attendance</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="btn btn-danger btn-block">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="user-info">
+                    <span id="userNameDisplay" style="font-weight: 600;">Student</span>
+                </div>
+                <button id="themeToggle" class="theme-toggle">🌙</button>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- Profile Section -->
+                <section id="profile-section" class="section-panel active">
+                    <div class="page-header">
+                        <h1>Welcome Back, <span id="welcomeName">Student</span>!</h1>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card" style="grid-column: 1 / -1; align-items: flex-start; flex-direction: column;">
+                            <h3 style="margin-bottom: 15px; color: var(--primary-color);">My Profile Information</h3>
+                            <div id="profileDetails" style="line-height: 1.8; color: var(--text-main);">
+                                <!-- Loading... -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Courses Section -->
+                <section id="courses-section" class="section-panel">
+                    <div class="panel-header">
+                        <h1>Enrolled Courses</h1>
+                    </div>
+                    <div class="stats-grid" id="studentCoursesGrid">
+                        <!-- Loaded dynamically via JS -->
+                    </div>
+                </section>
+
+                <!-- Attendance Section -->
+                <section id="attendance-section" class="section-panel">
+                    <div class="panel-header">
+                        <h1>My Attendance Records</h1>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="studentAttendanceTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Course ID</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>
